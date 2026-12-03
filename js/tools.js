@@ -52,4 +52,10 @@
     none: 'Tick what’s happening.',
     some: function (n) { return n + ' noted. Here’s what to do first:'; }
   });
+  wire('consult', {
+    intro: 'IT consulting request:',
+    tips: false,
+    none: 'Tick what applies.',
+    some: function (n) { return n + ' selected. The more you tell me, the more useful our first call will be.'; }
+  });
 })();
