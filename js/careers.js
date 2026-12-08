@@ -21,7 +21,7 @@
     'Fiber': ['Fiber cleaning kit', 'Optical power meter', 'Visual fault locator', 'Fiber inspection scope'],
     'Office, POS and computers': ['Bootable Windows installer USB', 'Bootable macOS installer', 'Anti-static strap', 'Spare USB drives', 'Experience with card readers and receipt printers'],
     'A/V and signage': ['TV / display mounting hardware', 'Laser level', 'HDMI and display cables', 'Portable test monitor'],
-    'Work readiness': ['Reliable vehicle', 'Smartphone with Field Nation app', 'Able to scan or photo documents on site', 'Safety vest and boots', 'General liability insurance', 'Business ID or W-9 ready']
+    'Work readiness': ['Reliable vehicle', 'Smartphone that can download apps', 'Able to scan or photo documents on site', 'Safety vest and boots', 'Business ID or W-9 ready']
   };
   var EXP = ['Some experience', 'Comfortable', 'Expert'];
   var DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -77,8 +77,8 @@
       'Address: ' + [f.street.value, f.town.value, f.state.value, f.zip.value].join(', '),
       'Travel radius (mi): ' + f.radius.value, 'Languages: ' + f.lang.value,
       'Certifications: ' + f.certs.value, 'Work history/education: ' + f.history.value, '',
-      '=== FIELD NATION SIGN-UP READINESS ===',
-      'W-9 ready: ' + yn('r_w9'), 'General liability insurance: ' + yn('r_gl'),
+      '=== SIGN-UP READINESS ===',
+      'W-9 ready: ' + yn('r_w9'),
       'Will pass background check: ' + yn('r_bg'), 'Will take drug test: ' + yn('r_drug'),
       'Headshot ready: ' + yn('r_photo'), 'Smartphone: ' + yn('r_phone'), '');
     var jobs = split($('jobList')), tools = split($('toolList'));
@@ -98,7 +98,6 @@
     if (f.schedNote.value) L.push('', 'Schedule notes: ' + f.schedNote.value);
     L.push('', 'Acknowledged assignment/decline/time-off policy: ' + ($('ack').checked ? 'YES' : 'NO'));
     var t = L.join('\n');
-    $('sum').textContent = t;
     return t;
   }
 
