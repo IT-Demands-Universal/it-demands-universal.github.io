@@ -1,15 +1,17 @@
 (function () {
-  // Optional: paste a Formspree link (https://formspree.io/f/xxxx) to receive applications without a mail app.
-  var ENDPOINT = '';
+  // Applications are emailed to TO through FormSubmit. If that ever fails, the page falls back to the visitor's email app.
+  var ENDPOINT = 'https://formsubmit.co/ajax/itdemandsuniversal@gmail.com';
   var TO = 'itdemandsuniversal@gmail.com';
 
   // EDIT THESE LISTS to add or remove jobs and tools.
   var JOBS = {
     'Office Equipment': ['Copier', 'Printer', 'Windows Device', 'Mac Device'],
     'Point of Sale / Kiosk': ['Point of Sale', 'Self-Checkout', 'Kiosk', 'ATM', 'Lockers'],
-    'Server & Networking': ['Networking', 'Wireless Networking', 'Server/Storage'],
-    'A/V, Signage & Satellite': ['Audio Visual (no in-wall wiring)', 'Digital Signage'],
+    'Server & Networking': ['Networking', 'Wireless Networking', 'Satellite Networking', 'Server/Storage'],
+    'A/V, Signage & Satellite': ['Audio Visual (no in-wall wiring)', 'Digital Signage', 'Satellite TV'],
+    'Patch Cabling & Testing (existing cable only)': ['Low Voltage Patch Cabling', 'Fiber Patch Cabling', 'Low Voltage Testing / Certification', 'Fiber Testing / Certification'],
     'Telecom': ['VoIP-SIP'],
+    'Retail Services': ['Advertising', 'Fixtures', 'Merchandising'],
     'Other': ['Furniture', 'General Tasks']
   };
   var TOOLS = {
@@ -19,12 +21,11 @@
     'Fiber': ['Fiber cleaning kit', 'Optical power meter', 'Visual fault locator', 'Fiber inspection scope'],
     'Office, POS and computers': ['Bootable Windows installer USB', 'Bootable macOS installer', 'Anti-static strap', 'Spare USB drives', 'Experience with card readers and receipt printers'],
     'A/V and signage': ['TV / display mounting hardware', 'Laser level', 'HDMI and display cables', 'Portable test monitor'],
-    'Work readiness': ['Reliable vehicle', 'Smartphone able to download apps', 'Able to scan or photo documents on site', 'Safety vest and boots', 'General liability insurance', 'Business ID or W-9 ready']
+    'Work readiness': ['Reliable vehicle', 'Smartphone with Field Nation app', 'Able to scan or photo documents on site', 'Safety vest and boots', 'General liability insurance', 'Business ID or W-9 ready']
   };
   var EXP = ['Some experience', 'Comfortable', 'Expert'];
   var DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
   var $ = function (id) { return document.getElementById(id); };
-  var offs = [];
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
@@ -55,26 +56,6 @@
       '<div class="t"><input type="time" value="08:00" aria-label="' + d + ' start"> to <input type="time" value="17:00" aria-label="' + d + ' end"></div></div>';
   }).join('');
 
-  function renderOffs() {
-    offs.sort(function (a, b) { return a.d < b.d ? -1 : 1; });
-    var limit = new Date(); limit.setDate(limit.getDate() + 90);
-    $('offs').innerHTML = offs.map(function (o, i) {
-      var late = new Date(o.d + 'T12:00:00') < limit;
-      return '<li><span>' + o.d + (o.why ? ' – ' + esc(o.why) : '') + (late ? ' <span class="warn">(under 3 months notice: needs my OK)</span>' : '') + '</span><button type="button" data-rm="' + i + '">Remove</button></li>';
-    }).join('');
-    build();
-  }
-  $('addOff').onclick = function () {
-    if (!$('offDate').value) return;
-    offs.push({ d: $('offDate').value, why: $('offWhy').value.trim() });
-    $('offDate').value = ''; $('offWhy').value = '';
-    renderOffs();
-  };
-  $('offs').onclick = function (e) {
-    var r = e.target.getAttribute('data-rm');
-    if (r !== null) { offs.splice(+r, 1); renderOffs(); }
-  };
-
   function split(root) {
     var out = {};
     [].forEach.call(root.querySelectorAll('input[data-i]'), function (b) {
@@ -90,9 +71,16 @@
 
   function build() {
     var f = $('app'), L = [];
+    function yn(n) { return f.elements[n].checked ? 'YES' : 'NO'; }
     L.push('FIELD TECH APPLICATION', '',
-      'Name: ' + f.name.value, 'Phone: ' + f.phone.value, 'Email: ' + f.email.value,
-      'Town / travel: ' + f.town.value, 'FN: ' + f.fn.value, '');
+      'Legal name: ' + f.name.value, 'Business: ' + f.biz.value, 'Email: ' + f.email.value, 'Phone: ' + f.phone.value,
+      'Address: ' + [f.street.value, f.town.value, f.state.value, f.zip.value].join(', '),
+      'Travel radius (mi): ' + f.radius.value, 'Languages: ' + f.lang.value,
+      'Certifications: ' + f.certs.value, 'Work history/education: ' + f.history.value, '',
+      '=== FIELD NATION SIGN-UP READINESS ===',
+      'W-9 ready: ' + yn('r_w9'), 'General liability insurance: ' + yn('r_gl'),
+      'Will pass background check: ' + yn('r_bg'), 'Will take drug test: ' + yn('r_drug'),
+      'Headshot ready: ' + yn('r_photo'), 'Smartphone: ' + yn('r_phone'), '');
     var jobs = split($('jobList')), tools = split($('toolList'));
     L.push('=== JOBS ===');
     Object.keys(jobs).forEach(function (g) {
@@ -107,9 +95,6 @@
       var c = r.querySelector('input[type=checkbox]').checked, t = r.querySelectorAll('input[type=time]');
       L.push(DAYS[i] + ': ' + (c ? t[0].value + '-' + t[1].value : 'NOT available'));
     });
-    L.push('', 'Days off:');
-    if (!offs.length) L.push('  none listed');
-    offs.forEach(function (o) { L.push('  ' + o.d + (o.why ? ' - ' + o.why : '')); });
     if (f.schedNote.value) L.push('', 'Schedule notes: ' + f.schedNote.value);
     L.push('', 'Acknowledged assignment/decline/time-off policy: ' + ($('ack').checked ? 'YES' : 'NO'));
     var t = L.join('\n');
@@ -134,16 +119,19 @@
     if (!$('ack').checked) { st.textContent = 'Please check the box confirming you understand the scheduling policy.'; return; }
     var text = build();
     var subject = 'Field tech application - ' + f.name.value.trim();
-    if (!ENDPOINT) {
+    function fallback() {
       window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
-      st.textContent = 'Your email app should open with your application. Press send. If it does not, use Copy summary and email it to ' + TO + '.';
-      return;
+      st.textContent = 'Automatic sending did not work, so your email app should open. Press send there, or use Copy summary and email it to ' + TO + '.';
     }
     st.textContent = 'Sending…';
-    var d = new FormData(); d.append('subject', subject); d.append('name', f.name.value); d.append('email', f.email.value); d.append('summary', text);
+    var d = new FormData();
+    d.append('_subject', subject); d.append('_template', 'box'); d.append('_captcha', 'false');
+    d.append('name', f.name.value); d.append('email', f.email.value); d.append('phone', f.phone.value);
+    d.append('message', text);
     fetch(ENDPOINT, { method: 'POST', body: d, headers: { Accept: 'application/json' } })
-      .then(function (r) { if (!r.ok) throw 0; st.textContent = 'Thank you! Your application was sent.'; })
-      .catch(function () { st.textContent = 'Something went wrong. Use Copy summary and email it to ' + TO + '.'; });
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) === 'false') throw 0; }); })
+      .then(function () { st.textContent = 'Thank you! Your application was sent. I will contact you soon.'; })
+      .catch(fallback);
   });
   build();
 })();
