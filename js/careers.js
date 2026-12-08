@@ -7,8 +7,8 @@
   var JOBS = {
     'Office Equipment': ['Copier', 'Printer', 'Windows Device', 'Mac Device'],
     'Point of Sale / Kiosk': ['Point of Sale', 'Self-Checkout', 'Kiosk', 'ATM', 'Lockers'],
-    'Server & Networking': ['Networking', 'Wireless Networking', 'Satellite Networking', 'Server/Storage'],
-    'A/V, Signage & Satellite': ['Audio Visual (no in-wall wiring)', 'Digital Signage', 'Satellite TV'],
+    'Server & Networking': ['Networking', 'Wireless Networking', 'Server/Storage'],
+    'A/V, Signage & Satellite': ['Audio Visual (no in-wall wiring)', 'Digital Signage'],
     'Telecom': ['VoIP-SIP'],
     'Other': ['Furniture', 'General Tasks']
   };
