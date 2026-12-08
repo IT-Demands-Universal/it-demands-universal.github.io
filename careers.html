@@ -21,12 +21,12 @@
   <main>
     <div class="hero">
       <h1>Field technician application.</h1>
-      <p class="lead">Tell me what work you can do, what tools you own and when you are available. I use this to set up your Field Nation profile so you only get jobs you can finish.</p>
+      <p class="lead">Tell me what work you can do, what tools you own and when you are available. I use this to set you up so you only get jobs you can finish.</p>
       <div class="rules">
         <strong>Read this first</strong>
         <ul>
           <li>Any day or time you mark available, <strong>you will be assigned jobs</strong>.</li>
-          <li>Once a job is assigned you <strong>cannot decline it</strong>. Declining hurts your Field Nation score and you get fewer jobs.</li>
+          <li>Once a job is assigned you <strong>cannot decline it</strong>. Declining hurts your score and you get fewer jobs.</li>
           <li>Request time off <strong>at least 3 months ahead</strong>.</li>
           <li>Any day I have not requested work, you may take off if you tell me and I confirm it, so I know not to schedule you.</li>
           <li>Be honest about tools and experience. Unchecked means I will not assign it.</li>
@@ -37,13 +37,13 @@
     <form id="app" class="form" novalidate>
       <section id="you">
         <h2>About you</h2>
-        <p class="note">This is what I need to set you up on Field Nation. Do not send Social Security numbers, bank details or ID numbers here. I will tell you how to handle those during onboarding.</p>
+        <p class="note">This is what I need to get you signed up. Do not send Social Security numbers, bank details or ID numbers here. I will tell you how to handle those during onboarding.</p>
         <div class="req">
           <label>Legal name (as it appears on your W-9)<input name="name" autocomplete="name" required></label>
           <label>Business name, if you work under one<input name="biz"></label>
-          <label>Email (this becomes your Field Nation login)<input name="email" type="email" autocomplete="email" required></label>
+          <label>Email (this will be your login)<input name="email" type="email" autocomplete="email" required></label>
           <label>Mobile phone<input name="phone" type="tel" autocomplete="tel" required></label>
-          <label>Street address (your Field Nation profile address)<input name="street" autocomplete="street-address"></label>
+          <label>Street address (your profile address)<input name="street" autocomplete="street-address"></label>
           <label>City<input name="town" autocomplete="address-level2"></label>
           <label>State<input name="state" autocomplete="address-level1" value="FL"></label>
           <label>ZIP<input name="zip" autocomplete="postal-code"></label>
@@ -53,12 +53,11 @@
           <label>Languages spoken<input name="lang" value="English"></label>
         </div>
         <h3 class="sub">Before I can sign you up</h3>
-        <label class="q"><input type="checkbox" name="r_w9"><span>I can complete a W-9 (required to work on Field Nation)</span></label>
-        <label class="q"><input type="checkbox" name="r_gl"><span>I have general liability insurance (Field Nation requires it on every job)</span></label>
+        <label class="q"><input type="checkbox" name="r_w9"><span>I can complete a W-9 (required tax form)</span></label>
         <label class="q"><input type="checkbox" name="r_bg"><span>I will pass a background check</span></label>
         <label class="q"><input type="checkbox" name="r_drug"><span>I will take a drug test</span></label>
         <label class="q"><input type="checkbox" name="r_photo"><span>I have a clear, professional headshot for my profile</span></label>
-        <label class="q"><input type="checkbox" name="r_phone"><span>I have a smartphone that can run the Field Nation app</span></label>
+        <label class="q"><input type="checkbox" name="r_phone"><span>I have a smartphone that can download apps</span></label>
       </section>
 
       <section id="jobs">
@@ -95,7 +94,6 @@
         <p class="res" id="status" role="status" aria-live="polite"></p>
         <p><button class="btn" type="submit" style="font:inherit;font-weight:600;border:0;cursor:pointer">Submit application</button>
         <button class="btn alt" type="button" id="copy" style="font:inherit;font-weight:600;cursor:pointer">Copy summary</button></p>
-        <details><summary>Preview what I will receive</summary><div class="sum" id="sum"></div></details>
       </section>
     </form>
   </main>
