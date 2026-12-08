@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Technician Application | IT Demands Universal</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/careers.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="index.html">IT Demands Universal</a>
+    <nav><a class="back" href="index.html">← Home</a><a href="#jobs">Jobs</a><a href="#tools">Tools</a><a href="#schedule">Schedule</a><a href="#send">Submit</a></nav>
+  </header>
+  <main>
+    <div class="hero">
+      <h1>Field technician application.</h1>
+      <p class="lead">Tell me what work you can do, what tools you own and when you are available. I use this to set up your Field Nation profile so you only get jobs you can finish.</p>
+      <div class="rules">
+        <strong>Read this first</strong>
+        <ul>
+          <li>Any day or time you mark available, <strong>you will be assigned jobs</strong>.</li>
+          <li>Once a job is assigned you <strong>cannot decline it</strong>. Declining hurts your Field Nation score and you get fewer jobs.</li>
+          <li>Request time off <strong>at least 3 months ahead</strong>.</li>
+          <li>Any day I have not requested work, you may take off if you tell me and I confirm it, so I know not to schedule you.</li>
+          <li>Be honest about tools and experience. Unchecked means I will not assign it.</li>
+        </ul>
+      </div>
+    </div>
+
+    <form id="app" class="form" novalidate>
+      <section id="you">
+        <h2>About you</h2>
+        <div class="req">
+          <label>Full name<input name="name" autocomplete="name" required></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <label>Town and how far you will travel (miles)<input name="town" autocomplete="address-level2"></label>
+          <label>Field Nation ID or profile link, if you have one<input name="fn"></label>
+        </div>
+      </section>
+
+      <section id="jobs">
+        <h2>Jobs you can perform</h2>
+        <p class="note">Check only what you have done or can do on your own. Pick your experience for each one. None of these involve running new cable inside walls.</p>
+        <div id="jobList"></div>
+      </section>
+
+      <section id="tools">
+        <h2>Tools and equipment you own</h2>
+        <p class="note">Check what you have with you now, not what you could buy.</p>
+        <div id="toolList"></div>
+      </section>
+
+      <section id="schedule">
+        <h2>Your availability</h2>
+        <p class="note"><strong>Whatever you mark here, you will be assigned work during that time.</strong> Leave a day unchecked if you cannot work it.</p>
+        <h3 class="sub">Weekly schedule</h3>
+        <div id="days"></div>
+        <h3 class="sub">Days off</h3>
+        <p class="note">Add specific dates you will be gone. Give 3 months of notice. Anything sooner needs my confirmation.</p>
+        <div class="row">
+          <label>Date<input type="date" id="offDate"></label>
+          <label>Reason (optional)<input id="offWhy"></label>
+          <button class="btn" type="button" id="addOff" style="align-self:end;font:inherit;font-weight:600;border:0;cursor:pointer">Add day off</button>
+        </div>
+        <ul class="offs" id="offs"></ul>
+        <label class="row" style="display:grid">Anything else about your schedule<textarea name="schedNote" rows="3" style="font:inherit;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:.4rem;padding:.6rem"></textarea></label>
+      </section>
+
+      <section id="send">
+        <h2>Review and submit</h2>
+        <label class="q"><input type="checkbox" id="ack" required><span>I understand that any time I list as available I will be assigned jobs, that I cannot decline an assigned job without hurting my score, and that I must request time off at least 3 months ahead.</span></label>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="res" id="status" role="status" aria-live="polite"></p>
+        <p><button class="btn" type="submit" style="font:inherit;font-weight:600;border:0;cursor:pointer">Submit application</button>
+        <button class="btn alt" type="button" id="copy" style="font:inherit;font-weight:600;cursor:pointer">Copy summary</button></p>
+        <details><summary>Preview what I will receive</summary><div class="sum" id="sum"></div></details>
+      </section>
+    </form>
+  </main>
+  <footer>© <span id="y"></span> IT Demands Universal. Serving Central and North Central FL Area.</footer>
+</div>
+<script src="js/main.js" defer></script>
+<script src="js/careers.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+.grp{margin:1.5rem 0 .25rem;font-size:1.1rem}
+.grp:first-child{margin-top:0}
+.job{border-top:1px solid var(--line)}
+.job .q{border-top:0}
+.job select{margin:0 0 .75rem 2rem;font-size:.95rem}
+.day{display:grid;grid-template-columns:7rem auto;gap:.5rem 1rem;align-items:center;padding:.6rem 0;border-top:1px solid var(--line)}
+.day .t{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.day input[type=time],.req input[type=date]{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:.4rem;padding:.4rem .5rem}
+.rules{border-left:8px solid var(--yellow);background:var(--card);border-radius:.4rem;padding:1rem 1.25rem;max-width:40rem}
+.rules li{margin:.4rem 0}
+.offs{list-style:none;padding:0;margin:.75rem 0}
+.offs li{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-top:1px solid var(--line)}
+.offs button{font:inherit;cursor:pointer;background:none;border:0;color:var(--blue);text-decoration:underline}
+.warn{color:var(--yellow);font-weight:600}
+.form{max-width:40rem}
+.form .req{max-width:none;padding:0;border:0;background:none}
+.sum{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:.4rem;padding:1rem;max-width:40rem;font:.9rem/1.5 ui-monospace,monospace;max-height:20rem;overflow:auto}
