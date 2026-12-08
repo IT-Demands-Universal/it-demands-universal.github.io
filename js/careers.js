@@ -9,9 +9,7 @@
     'Point of Sale / Kiosk': ['Point of Sale', 'Self-Checkout', 'Kiosk', 'ATM', 'Lockers'],
     'Server & Networking': ['Networking', 'Wireless Networking', 'Satellite Networking', 'Server/Storage'],
     'A/V, Signage & Satellite': ['Audio Visual (no in-wall wiring)', 'Digital Signage', 'Satellite TV'],
-    'Patch Cabling & Testing (existing cable only)': ['Low Voltage Patch Cabling', 'Fiber Patch Cabling', 'Low Voltage Testing / Certification', 'Fiber Testing / Certification'],
     'Telecom': ['VoIP-SIP'],
-    'Retail Services': ['Advertising', 'Fixtures', 'Merchandising'],
     'Other': ['Furniture', 'General Tasks']
   };
   var TOOLS = {
@@ -21,7 +19,7 @@
     'Fiber': ['Fiber cleaning kit', 'Optical power meter', 'Visual fault locator', 'Fiber inspection scope'],
     'Office, POS and computers': ['Bootable Windows installer USB', 'Bootable macOS installer', 'Anti-static strap', 'Spare USB drives', 'Experience with card readers and receipt printers'],
     'A/V and signage': ['TV / display mounting hardware', 'Laser level', 'HDMI and display cables', 'Portable test monitor'],
-    'Work readiness': ['Reliable vehicle', 'Smartphone with Field Nation app', 'Able to scan or photo documents on site', 'Safety vest and boots', 'General liability insurance', 'Business ID or W-9 ready']
+    'Work readiness': ['Reliable vehicle', 'Smartphone able to download apps', 'Able to scan or photo documents on site', 'Safety vest and boots', 'General liability insurance', 'Business ID or W-9 ready']
   };
   var EXP = ['Some experience', 'Comfortable', 'Expert'];
   var DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -94,7 +92,7 @@
     var f = $('app'), L = [];
     L.push('FIELD TECH APPLICATION', '',
       'Name: ' + f.name.value, 'Phone: ' + f.phone.value, 'Email: ' + f.email.value,
-      'Town / travel: ' + f.town.value, 'Field Nation: ' + f.fn.value, '');
+      'Town / travel: ' + f.town.value, 'FN: ' + f.fn.value, '');
     var jobs = split($('jobList')), tools = split($('toolList'));
     L.push('=== JOBS ===');
     Object.keys(jobs).forEach(function (g) {
