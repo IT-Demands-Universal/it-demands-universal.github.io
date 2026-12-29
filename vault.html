@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Vault Storage | IT Demands Universal</title>
+<meta name="description" content="Rent encrypted storage slots that take two keys to open, ours first and then yours. Anyone who copies the storage gets believable fake records instead of your files.">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/vault.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="index.html">IT Demands Universal</a>
+    <nav><a class="back" href="index.html">← Home</a><a href="#how">How it works</a><a href="#pricing">Slots</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <h1>Steal it and all you get is fake data.</h1>
+      <p class="lead">Rent a storage slot for the files you can’t afford to have stolen. What sits in storage looks like someone’s payment records. Turning it back into your files takes two keys: mine first, then yours.</p>
+      <a class="btn" href="#contact">Ask for a slot</a>
+      <a class="btn alt" href="#demo">See what a thief sees</a>
+      <p class="phoneline">Prefer to talk to a person? <a href="tel:+13526268805">Call or text 352-626-8805</a></p>
+    </div>
+
+    <section id="demo">
+      <h2>See what a thief sees</h2>
+      <p class="note">This is a sample. Turn the keys and watch the same stored data change. Try yours before mine.</p>
+      <div class="vault">
+        <div class="keys">
+          <button type="button" class="key" id="k-house" aria-pressed="false" style="--c:var(--green)"><i aria-hidden="true"></i>Turn my key</button>
+          <button type="button" class="key" id="k-you" aria-pressed="false" style="--c:var(--blue)"><i aria-hidden="true"></i>Turn your key</button>
+        </div>
+        <p class="says" id="says" role="status">No keys turned. This is what anyone who copies the storage gets: complete payment records for people who don’t exist.</p>
+        <pre id="screen" tabindex="0" aria-label="Sample of the stored data">date,time,first_name,last_name,city,amount,card_last4,status,type
+2025-10-13,11:39:25,Carol,Massey,Athens,3118.88,8618,sent,trade
+2025-04-20,05:24:58,Caleb,Austin,Denver,5030.76,2607,hold,order
+2025-01-02,10:42:17,Brent,Turner,Irvine,1250.21,4537,void,repay
+2026-05-21,09:07:21,Janet,Hooper,Helena,6154.59,1452,paid,labor
+2025-01-11,16:15:46,Craig,Barnes,Dothan,5966.76,1471,late,goods</pre>
+      </div>
+    </section>
+
+    <section id="why">
+      <h2>Why fake data beats a locked door</h2>
+      <p class="note">Attackers use AI to copy huge amounts of data and sort it later. A file that is obviously encrypted tells them it’s worth keeping. A file that already reads as finished records gives them no reason to look twice.</p>
+      <div class="grid">
+        <div class="card" style="--c:var(--yellow)"><h3>Poisoned storage</h3><p>Your files are encrypted, then stored as made-up payment records. A script that grabs a locked file from inside an account gets fake records too, and we both get an alert.</p></div>
+        <div class="card" style="--c:var(--green)"><h3>My key first</h3><p>My key is kept offline, off every server. If your password is stolen, it opens nothing until I turn mine, and I call you before I do.</p></div>
+        <div class="card" style="--c:var(--blue)"><h3>Then your key</h3><p>Only you have it. I can’t read your files, even with my key.</p></div>
+        <div class="card" style="--c:var(--purple)"><h3>A wait on top</h3><p>Every item waits 1 hour to 7 days after someone asks for it. That makes it a waste of time for software built to move fast.</p></div>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Rent your slots</strong>You set up your vault and save your own Secret Key. I never see it.</li>
+        <li><strong>Store your files</strong>They’re encrypted on your device before they leave it, then disguised in storage.</li>
+        <li><strong>Ask to open one</strong>The wait starts, and you get an email with a link that stops everything if it wasn’t you.</li>
+        <li><strong>I call you and turn my key</strong>I call the number you gave me when you signed up. Once I’m sure it’s you, I turn my key.</li>
+        <li><strong>You turn yours</strong>Your file opens on your screen. It locks again after 24 hours, or sooner if you say so.</li>
+      </ol>
+    </section>
+
+    <section id="pricing">
+      <h2>Storage slots</h2>
+      <div class="two">
+        <div class="card" style="--c:var(--green)">
+          <h3>One slot</h3>
+          <p class="price">$10 <small>a month, or $100 a year</small></p>
+          <p>10 GB of storage. Rent as many as you need and cancel any time.</p>
+        </div>
+        <div class="card" style="--c:var(--ink)">
+          <h3>Storage only</h3>
+          <p>You’re renting space, like a storage unit. I don’t insure what you put in it, and I can’t see what it is. Keep your own copy of anything you can’t replace.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="straight">
+      <h2>Straight talk</h2>
+      <div class="two">
+        <div class="card" style="--c:var(--green)">
+          <h3>What you can count on</h3>
+          <ul><li>Nothing opens without both keys</li><li>A real person calls before I turn mine</li><li>I can’t read your files</li><li>Your phone number is kept encrypted too</li></ul>
+        </div>
+        <div class="card" style="--c:var(--yellow)">
+          <h3>What I won’t do</h3>
+          <ul><li>Promise you can’t be hacked. Nobody honest can.</li><li>Reset a lost password or Secret Key. It can’t be done.</li><li>Rush an opening, so don’t store what you need in a hurry</li><li>Ask for your password or Secret Key, ever</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>Questions people ask</h2>
+      <details><summary>Could an attacker figure out the records are fake?</summary><p>Someone who studied how this works could. The fake records are there so that most of them never bother. If one does, what’s underneath is still encrypted, and still needs both keys.</p></details>
+      <details><summary>What if someone steals my password and my Secret Key?</summary><p>They still can’t open anything, because my key has to turn first and I call you before that happens. Tell me right away and I can freeze your vault.</p></details>
+      <details><summary>What if someone steals your key?</summary><p>They’d be stuck at your lock. My key on its own can’t open anyone’s files.</p></details>
+      <details><summary>What should I store here?</summary><p>Things you rarely need and never want stolen: recovery codes, scans of IDs and deeds, legal papers, private designs. Keep everyday files somewhere quicker.</p></details>
+      <details><summary>What happens if I lose my Secret Key?</summary><p>Your files are gone for good. When you sign up you get a recovery kit. Print it and keep it somewhere safe, away from your computer.</p></details>
+    </section>
+
+    <section id="contact">
+      <h2>Ask for a slot</h2>
+      <p class="note">Tell me roughly how much you want to store. Please don’t send me the files themselves, or any passwords.</p>
+      <p class="reach"><a class="btn" href="tel:+13526268805">Call 352-626-8805</a><a class="btn alt" href="sms:+13526268805">Text me</a><a class="btn alt" href="mailto:itdemandsuniversal@gmail.com?subject=Data%20vault%20slot">Email me</a></p>
+      <form id="request" class="req" data-topic="Data vault slot">
+        <h3>Or ask for a call back</h3>
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Phone number<input name="phone" type="tel" autocomplete="tel" required></label>
+        <label>Your town<input name="town" autocomplete="address-level2"></label>
+        <label>How many slots, and any questions?<textarea name="message" rows="4"></textarea></label>
+        <label>Best time to call<select name="time"><option>Anytime</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit">Request a call back</button>
+        <p class="status" role="status" aria-live="polite"></p>
+        <p class="note">I only use this to contact you about your request.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer>© <span id="y"></span> IT Demands Universal. The data vault is a service of IT Demands Universal LLC. Storage only; contents are not insured.</footer>
+</div>
+<div class="callbar"><a href="tel:+13526268805">Call or text</a><a href="#contact">Ask for a slot</a></div>
+<script src="js/main.js" defer></script>
+<script src="js/contact.js" defer></script>
+<script src="js/vault.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+/* vault.css: styles used only by the data vault page */
+.price{font-size:2rem;font-weight:800;margin:.25rem 0 .5rem;color:var(--ink)}
+.card .price{color:var(--ink)}
+.price small{font-size:1rem;font-weight:600;color:var(--muted)}
+.hero h1{max-width:16ch}
+.vault{background:#101820;color:#f4f6f5;border:1px solid var(--line);border-radius:.5rem;padding:1.25rem}
+.keys{display:flex;flex-wrap:wrap;gap:.75rem}
+.key{font:600 1.05rem/1.2 var(--font);display:flex;align-items:center;gap:.7rem;background:transparent;color:inherit;border:2px solid #6b7883;border-radius:.4rem;padding:.7rem 1.1rem;cursor:pointer}
+.key i{width:.8rem;height:1.5rem;border-radius:.2rem;background:#4a5662}
+.key[aria-pressed="true"]{border-color:var(--c)}
+.key[aria-pressed="true"] i{background:var(--c)}
+.says{margin:1.1rem 0;max-width:42rem;min-height:3.2em}
+.vault pre{margin:0;padding:1rem;background:#0a0f14;border-radius:.4rem;overflow-x:auto;font:400 .95rem/1.7 ui-monospace,Menlo,Consolas,monospace;min-height:12.2em}
